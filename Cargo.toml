@@ -1,0 +1,15 @@
+[package]
+# Create Deco 0.1.0 — clean-room rewrite. Slice 1: the vanilla-material
+# support family. Upstream licence text of record is CC0-1.0 (repo LICENSE);
+# every asset is regenerated (tools/gen_assets.py), zero jar-derived bytes.
+name = "createdeco"
+version = "0.1.0"
+edition = "2024"
+license = "CC0-1.0"
+description = "Create Deco for Horizon: decorative blocks (slice 1: supports)"
+publish = false
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+# R9: this is the only dependency; no [workspace], no build script, no packed Cargo.lock.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }

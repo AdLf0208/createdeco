@@ -1,0 +1,19 @@
+id = "createdeco"
+name = "Create Deco"
+version = "0.1.0"
+description = """Create Deco for Horizon — a clean-room rewrite of the decorative-block
+mechanics. First slice: the vanilla-material support family (iron_support and
+copper_support, each crafted from four vanilla ingots in the jar's plus
+pattern). Create-parent recipes (zinc/brass/andesite supports, sheet metals,
+lamps on cores) are blocked on the create_reborn surface they bind to. All
+textures, models and lang are regenerated procedurally by tools/gen_assets.py;
+zero bytes come from the upstream jar."""
+authors = ["AdLf0208"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+horizon = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

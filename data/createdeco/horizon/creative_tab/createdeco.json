@@ -1,0 +1,5 @@
+{
+  "icon": "createdeco:iron_support",
+  "items": [ "createdeco:iron_support", "createdeco:copper_support" ],
+  "title": "itemGroup.createdeco.main"
+}
