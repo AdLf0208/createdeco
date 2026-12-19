@@ -1,13 +1,26 @@
 id = "createdeco"
 name = "Create Deco"
-version = "0.1.0"
+version = "0.1.7"
 description = """Create Deco for Horizon — a clean-room rewrite of the decorative-block
-mechanics. First slice: the vanilla-material support family (iron_support and
+mechanics. Slice 1: the vanilla-material support family (iron_support and
 copper_support, each crafted from four vanilla ingots in the jar's plus
-pattern). Create-parent recipes (zinc/brass/andesite supports, sheet metals,
-lamps on cores) are blocked on the create_reborn surface they bind to. All
-textures, models and lang are regenerated procedurally by tools/gen_assets.py;
-zero bytes come from the upstream jar."""
+pattern). Slice 2: the red-brick base variants (corner/long/short/tiled red
+bricks), each cut from one vanilla bricks block at a stonecutter. Slice 3: the
+derived shapes (slab, stairs, wall) of every base variant, cut at a stonecutter
+from the vanilla bricks block, from every carried full brick block and from
+their sibling shapes, with vanilla brick slab/stairs/wall templates. Slice 4:
+cracked red bricks, smelted or blasted from the vanilla bricks block. Slice 5:
+the cracked-brick shapes (slab, stairs, wall), cut from cracked red bricks at
+a stonecutter. Slice 6: the cracked-brick shaped crafting recipes (slab from
+three bricks, stairs and wall from six) at a crafting table. Slice 7: the
+netherite nugget item and the jar's shapeless recipe that breaks one netherite
+ingot into nine nuggets. Slice 8: the locked copper door, one copper door plus
+one redstone torch, on the vanilla copper door template with a
+lower-half-only loot table.
+Create-parent recipes (zinc/brass/andesite supports, sheet metals, lamps on
+cores) are blocked on the create_reborn surface they bind to. All textures,
+models and lang are regenerated procedurally by tools/gen_assets.py; zero
+bytes come from the upstream jar."""
 authors = ["AdLf0208"]
 api = "0.2"
 side = "both"

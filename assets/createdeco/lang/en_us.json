@@ -1,5 +1,27 @@
 {
   "block.createdeco.iron_support": "Iron Support",
   "block.createdeco.copper_support": "Copper Support",
-  "itemGroup.createdeco.main": "Create Deco"
+  "block.createdeco.corner_red_bricks": "Corner Red Bricks",
+  "block.createdeco.corner_red_brick_slab": "Corner Red Red Brick Slab",
+  "block.createdeco.corner_red_brick_stairs": "Corner Red Red Brick Stairs",
+  "block.createdeco.corner_red_brick_wall": "Corner Red Red Brick Wall",
+  "block.createdeco.long_red_bricks": "Long Red Bricks",
+  "block.createdeco.long_red_brick_slab": "Long Red Red Brick Slab",
+  "block.createdeco.long_red_brick_stairs": "Long Red Red Brick Stairs",
+  "block.createdeco.long_red_brick_wall": "Long Red Red Brick Wall",
+  "block.createdeco.short_red_bricks": "Short Red Bricks",
+  "block.createdeco.short_red_brick_slab": "Short Red Red Brick Slab",
+  "block.createdeco.short_red_brick_stairs": "Short Red Red Brick Stairs",
+  "block.createdeco.short_red_brick_wall": "Short Red Red Brick Wall",
+  "block.createdeco.tiled_red_bricks": "Tiled Red Bricks",
+  "block.createdeco.tiled_red_brick_slab": "Tiled Red Red Brick Slab",
+  "block.createdeco.tiled_red_brick_stairs": "Tiled Red Red Brick Stairs",
+  "block.createdeco.tiled_red_brick_wall": "Tiled Red Red Brick Wall",
+  "block.createdeco.cracked_red_bricks": "Cracked Red Bricks",
+  "block.createdeco.cracked_red_brick_slab": "Cracked Red Brick Slab",
+  "block.createdeco.cracked_red_brick_stairs": "Cracked Red Brick Stairs",
+  "block.createdeco.cracked_red_brick_wall": "Cracked Red Brick Wall",
+  "itemGroup.createdeco.main": "Create Deco",
+  "item.createdeco.netherite_nugget": "Netherite Nugget",
+  "block.createdeco.locked_copper_door": "Locked Copper Door"
 }

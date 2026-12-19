@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:redstone_torch",
+    "minecraft:copper_door"
+  ],
+  "result": {
+    "id": "createdeco:locked_copper_door",
+    "count": 1
+  }
+}

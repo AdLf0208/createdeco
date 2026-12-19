@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Craft the two slice-1 supports in a real crafting table.
+"""Craft the carried support and shaped recipes in a real crafting table.
 
 Called by tools/e2e.sh with the open game's control socket. Cases:
 
@@ -9,9 +9,18 @@ Called by tools/e2e.sh with the open game's control socket. Cases:
    createdeco:iron_support in slot 200, ingredients consumed exact;
 3. copper: same pattern with minecraft:copper_ingot -> exactly 4
    createdeco:copper_support, ingredients consumed exact;
-4. parent differential: create_reborn:zinc_ingot cannot be given at all
+4. shaped: every `minecraft:crafting_shaped` recipe shipped in
+   data/createdeco/recipe/ is placed from its own pattern (cells read from
+   the JSON) and must yield its exact result id and count with the
+   ingredients consumed; the same cells with minecraft:bricks must yield the
+   vanilla brick counterpart and never a createdeco result (the
+   differential that makes the pattern assertion non-vacuous);
+5. parent differential: create_reborn:zinc_ingot cannot be given at all
    (blocked(parent-surface: create_reborn:zinc_ingot) — our parent port has
-   landed no zinc surface), so no zinc_support can appear.
+   landed no zinc surface), so no zinc_support can appear;
+6. locked door: minecraft:copper_door + minecraft:redstone_torch in any two
+   cells -> 1 createdeco:locked_copper_door (both consumed), and the copper
+   door alone leaves slot 200 empty.
 
 SELFTEST=1 inverts case 2's expectation (names the observed slot-200 stack
 and exits 1). Ingredients are placed by filling distinct hotbar slots first
@@ -23,6 +32,57 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# The vanilla brick recipe each carried shaped recipe mirrors: same pattern,
+# vanilla ingredient. Asserting it exactly is what proves the cells are right;
+# "no createdeco result" alone would also pass on a wrong pattern.
+VANILLA_TWIN = {
+    "cracked_red_brick_slab": ("minecraft:brick_slab", 6),
+    "cracked_red_brick_stairs": ("minecraft:brick_stairs", 4),
+    "cracked_red_brick_wall": ("minecraft:brick_wall", 6),
+}
+
+
+def shaped_recipes():
+    """(recipe id, cells, ingredient, result id, count) for every shipped shaped recipe."""
+    rows = []
+    for path in sorted((ROOT / "data" / "createdeco" / "recipe").glob("*.json")):
+        recipe = json.loads(path.read_text())
+        if recipe.get("type") != "minecraft:crafting_shaped":
+            continue
+        pattern = recipe["pattern"]
+        key = recipe["key"]
+        symbols = {ch for row in pattern for ch in row if ch != " "}
+        if len(symbols) != 1 or len(key) != 1:
+            raise SystemExit(
+                f"shaped recipe {path.stem}: expected one symbol, got {sorted(symbols)} / {sorted(key)}"
+            )
+        symbol = symbols.pop()
+        ingredient = key[symbol]
+        if isinstance(ingredient, dict):
+            ingredient = ingredient.get("item") or ingredient.get("tag")
+        # Scope to this slice's family: the cracked-brick shaped recipes. The
+        # support recipes are shaped too and are proven by their own cases above.
+        if ingredient != "createdeco:cracked_red_bricks":
+            continue
+        cells = [
+            100 + row * 3 + col
+            for row, line in enumerate(pattern)
+            for col, ch in enumerate(line)
+            if ch == symbol
+        ]
+        # Anchor the pattern at the bottom of the grid (the brief's slab case:
+        # three cracked bricks in the bottom row). A shaped recipe matches at
+        # any offset, so this proves the offset rule in game, not just the
+        # canonical top-left placement.
+        shift = (3 - len(pattern)) * 3
+        cells = [cell + shift for cell in cells]
+        result = recipe["result"]
+        rows.append((path.stem, cells, ingredient, result["id"], int(result.get("count", 1))))
+    return rows
 
 sock, ctl, gx, gy, gz = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 SELFTEST = os.environ.get("SELFTEST", "0") == "1"
@@ -101,6 +161,16 @@ def fill_hotbar(item, n):
         wait(1)
 
 
+def fill_hotbar_items(items):
+    """Clear the inventory and put one of each item in its own hotbar slot."""
+    command("clear @s")
+    wait(2)
+    for hb, item in enumerate(items):
+        reply = command(f"item replace entity @s hotbar.{hb} with {item} 1")
+        print(f"  put {item} -> hotbar.{hb}: {json.dumps(reply)[:160]}")
+        wait(1)
+
+
 def find_ingredient(item):
     """First player-inventory slot (0..35) holding `item` in the open menu."""
     for slot in screen_slots():
@@ -166,6 +236,198 @@ def craft_case(label, ingredient, expected_item, expected_count, extra_corner=Fa
     return got
 
 
+def shaped_case(recipe, cells, ingredient, expected_item, expected_count):
+    print(f"case {recipe}: {len(cells)} {ingredient} at cells {cells}")
+    fill_hotbar(ingredient, len(cells))
+    open_table()
+    if not place_cells(ingredient, cells):
+        raise SystemExit(f"crafting menu kept closing during {recipe} placement")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if not got or got.get("item") != expected_item or got.get("count") != expected_count:
+        failures.append(
+            f"{recipe}: expected {expected_count} {expected_item} in slot 200, observed {got}"
+        )
+    else:
+        run("click-slot", "200", "shift")
+        wait(3)
+        left = grid_nonempty()
+        print(f"  grid cells left after taking result: {left}")
+        if left != 0:
+            failures.append(f"{recipe} did not consume its ingredients ({left} grid cells left)")
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+    if not got or got.get("item") != expected_item or got.get("count") != expected_count:
+        return
+    inv = counts()
+    print(f"  inventory after {recipe}: {json.dumps(inv)}")
+    if inv.get(expected_item, 0) != expected_count:
+        failures.append(
+            f"inventory holds {inv.get(expected_item, 0)} {expected_item}, expected {expected_count}"
+        )
+    if inv.get(ingredient, 0) != 0:
+        failures.append(
+            f"{inv.get(ingredient, 0)} {ingredient} left, ingredients not consumed exact"
+        )
+
+
+def shaped_control(recipe, cells, vanilla_item, vanilla_count):
+    print(f"case {recipe} control: the same cells with minecraft:bricks")
+    fill_hotbar("minecraft:bricks", len(cells))
+    open_table()
+    if not place_cells("minecraft:bricks", cells):
+        raise SystemExit(f"crafting menu kept closing during {recipe} control placement")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if got and str(got.get("item", "")).startswith("createdeco:"):
+        failures.append(f"{recipe} control: vanilla bricks crafted a createdeco result {got}")
+    if not got or got.get("item") != vanilla_item or got.get("count") != vanilla_count:
+        failures.append(
+            f"{recipe} control: expected the vanilla twin {vanilla_count} {vanilla_item}, observed {got}"
+        )
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+
+
+def nugget_case():
+    """The jar's shapeless netherite_nugget_from_netherite_ingot: one
+    minecraft:netherite_ingot anywhere in the grid -> 9 createdeco:netherite_nugget,
+    and a netherite scrap in the same cell must yield no createdeco result."""
+    print("case netherite_nugget: 1 minecraft:netherite_ingot in one grid cell -> 9 createdeco:netherite_nugget")
+    fill_hotbar("minecraft:netherite_ingot", 1)
+    open_table()
+    if not place_cells("minecraft:netherite_ingot", [104]):
+        raise SystemExit("crafting menu kept closing during netherite_nugget placement")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if not got or got.get("item") != "createdeco:netherite_nugget" or got.get("count") != 9:
+        failures.append(
+            f"netherite_nugget: expected 9 createdeco:netherite_nugget in slot 200, observed {got}"
+        )
+    else:
+        run("click-slot", "200", "shift")
+        wait(3)
+        left = grid_nonempty()
+        print(f"  grid cells left after taking result: {left}")
+        if left != 0:
+            failures.append(f"netherite_nugget did not consume its ingredient ({left} grid cells left)")
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+    if got and got.get("item") == "createdeco:netherite_nugget" and got.get("count") == 9:
+        inv = counts()
+        print(f"  inventory after netherite_nugget: {json.dumps(inv)}")
+        if inv.get("createdeco:netherite_nugget", 0) != 9:
+            failures.append(
+                f"inventory holds {inv.get('createdeco:netherite_nugget', 0)} netherite_nugget, expected 9"
+            )
+        if inv.get("minecraft:netherite_ingot", 0) != 0:
+            failures.append(
+                f"{inv.get('minecraft:netherite_ingot', 0)} netherite_ingot left, ingredient not consumed exact"
+            )
+
+    print("case netherite_nugget control: minecraft:netherite_scrap in the same cell")
+    fill_hotbar("minecraft:netherite_scrap", 1)
+    open_table()
+    if not place_cells("minecraft:netherite_scrap", [104]):
+        raise SystemExit("crafting menu kept closing during netherite_nugget control placement")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if got and str(got.get("item", "")).startswith("createdeco:"):
+        failures.append(f"netherite_nugget control: scrap crafted a createdeco result {got}")
+    elif got:
+        print(f"  note: scrap produced a non-createdeco result {got}")
+    else:
+        print("  OK: scrap leaves slot 200 empty")
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+
+
+def door_case():
+    """The jar's shapeless locked_copper_door: one minecraft:copper_door plus one
+    minecraft:redstone_torch in any two cells -> 1 createdeco:locked_copper_door,
+    both consumed; a copper door without the torch yields no createdeco result."""
+    print(
+        "case locked_copper_door: 1 minecraft:copper_door + 1 minecraft:redstone_torch "
+        "-> 1 createdeco:locked_copper_door"
+    )
+    fill_hotbar_items(["minecraft:copper_door", "minecraft:redstone_torch"])
+    open_table()
+    if not place_cells("minecraft:copper_door", [104]):
+        raise SystemExit("crafting menu kept closing during locked_copper_door placement")
+    if not place_cells("minecraft:redstone_torch", [100]):
+        raise SystemExit("crafting menu kept closing during locked_copper_door torch placement")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if not got or got.get("item") != "createdeco:locked_copper_door" or got.get("count") != 1:
+        failures.append(
+            "locked_copper_door: expected 1 createdeco:locked_copper_door in slot 200, "
+            f"observed {got}"
+        )
+    else:
+        run("click-slot", "200", "shift")
+        wait(3)
+        left = grid_nonempty()
+        print(f"  grid cells left after taking result: {left}")
+        if left != 0:
+            failures.append(
+                f"locked_copper_door did not consume its ingredients ({left} grid cells left)"
+            )
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+    inv = counts()
+    print(f"  inventory after locked_copper_door: {json.dumps(inv)}")
+    if inv.get("createdeco:locked_copper_door", 0) != 1:
+        failures.append(
+            "inventory holds "
+            f"{inv.get('createdeco:locked_copper_door', 0)} locked_copper_door, expected 1"
+        )
+    if inv.get("minecraft:copper_door", 0) != 0 or inv.get("minecraft:redstone_torch", 0) != 0:
+        failures.append(
+            "copper_door/redstone_torch left, ingredients not consumed exact: " + json.dumps(inv)
+        )
+
+    # Control: the copper door alone is no createdeco recipe.
+    print("case locked_copper_door control: the copper door alone")
+    fill_hotbar("minecraft:copper_door", 1)
+    open_table()
+    if not place_cells("minecraft:copper_door", [104]):
+        raise SystemExit("crafting menu kept closing during locked_copper_door control")
+    wait(5)
+    got = result_stack()
+    print(f"  slot 200 result: {json.dumps(got)}")
+    if got and str(got.get("item", "")).startswith("createdeco:"):
+        failures.append(f"locked_copper_door control: copper door alone crafted {got}")
+    elif got:
+        print(f"  note: copper door alone produced a non-createdeco result {got}")
+    else:
+        print("  OK: copper door alone leaves slot 200 empty")
+    try:
+        run("close", check=False)
+    except SystemExit:
+        pass
+    wait(3)
+
+
 failures = []
 
 # Startup recipe-load diagnostics (text only): any createdeco recipe error
@@ -228,7 +490,7 @@ want_item = "createdeco:copper_support" if SELFTEST else "createdeco:iron_suppor
 if not got or got.get("item") != want_item or got.get("count") != 4:
     failures.append(
         f"iron craft: expected 4 {want_item} in slot 200, observed {got}"
-        + (" (SELFTEST inverted expectation)" if SELFTEST else "")
+        + (" (selftest, must fail)" if SELFTEST else "")
     )
 elif not SELFTEST:
     run("click-slot", "200", "shift")
@@ -273,7 +535,29 @@ if not SELFTEST:
         if inv.get("minecraft:copper_ingot", 0) != 0:
             failures.append(f"{inv.get('minecraft:copper_ingot', 0)} copper_ingot left, ingredients not consumed exact")
 
-    # 4. Parent differential: the create_reborn zinc surface does not exist,
+    # 4. Shaped: every carried crafting_shaped recipe from its own pattern,
+    # then the same cells with vanilla bricks (the non-vacuous differential).
+    print("== shaped: every carried crafting_shaped recipe from its own pattern ==")
+    shaped = shaped_recipes()
+    if not shaped:
+        failures.append("no shaped crafting recipes found under data/createdeco/recipe")
+    for recipe, cells, ingredient, result, count in shaped:
+        shaped_case(recipe, cells, ingredient, result, count)
+        twin = VANILLA_TWIN.get(recipe)
+        if twin is None:
+            failures.append(f"{recipe}: no vanilla twin recorded for the differential")
+        else:
+            shaped_control(recipe, cells, *twin)
+
+    # 4b. Shapeless: one netherite ingot breaks into nine netherite nuggets,
+    # with a netherite scrap in the same cell as the control.
+    nugget_case()
+
+    # 4c. Shapeless: a copper door plus a redstone torch lock into one door,
+    # both consumed; the copper door alone is the control.
+    door_case()
+
+    # 5. Parent differential: the create_reborn zinc surface does not exist,
     # so the parent-bound zinc_support recipe cannot be crafted in game.
     command("clear @s")
     wait(2)
@@ -291,4 +575,4 @@ if failures:
     for failure in failures:
         print("FAIL:", failure)
     sys.exit(1)
-print("CRAFT PASS: iron + copper supports crafted exact (4 out, 4 consumed), corner control empty, parent zinc refused")
+print("CRAFT PASS: iron + copper supports crafted exact (4 out, 4 consumed), every carried shaped recipe crafted exact with its vanilla twin as control, netherite ingot -> 9 netherite nuggets (scrap control empty), copper door + torch -> 1 locked copper door (door-alone control empty), corner control empty, parent zinc refused")

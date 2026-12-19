@@ -1,0 +1,25 @@
+{
+  "values": [
+    "createdeco:corner_red_bricks",
+    "createdeco:long_red_bricks",
+    "createdeco:short_red_bricks",
+    "createdeco:tiled_red_bricks",
+    "createdeco:corner_red_brick_slab",
+    "createdeco:corner_red_brick_stairs",
+    "createdeco:corner_red_brick_wall",
+    "createdeco:long_red_brick_slab",
+    "createdeco:long_red_brick_stairs",
+    "createdeco:long_red_brick_wall",
+    "createdeco:short_red_brick_slab",
+    "createdeco:short_red_brick_stairs",
+    "createdeco:short_red_brick_wall",
+    "createdeco:tiled_red_brick_slab",
+    "createdeco:tiled_red_brick_stairs",
+    "createdeco:tiled_red_brick_wall",
+    "createdeco:cracked_red_brick_slab",
+    "createdeco:cracked_red_brick_stairs",
+    "createdeco:cracked_red_brick_wall",
+    "createdeco:cracked_red_bricks",
+    "createdeco:locked_copper_door"
+  ]
+}

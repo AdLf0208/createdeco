@@ -1,12 +1,16 @@
 [package]
-# Create Deco 0.1.0 — clean-room rewrite. Slice 1: the vanilla-material
-# support family. Upstream licence text of record is CC0-1.0 (repo LICENSE);
-# every asset is regenerated (tools/gen_assets.py), zero jar-derived bytes.
+# Create Deco 0.1.7 — clean-room rewrite. Slice 8: the locked copper door
+# (copper door + redstone torch, lower-half-only loot); slice 7: the netherite
+# nugget; slice 6: the cracked-brick shaped crafting recipes; slice 5: the
+# cracked-brick shapes; slice 4: cracked red bricks; slice 3: derived shapes;
+# slice 2: red-brick base variants; slice 1: the vanilla-material supports.
+# Upstream licence text of record is CC0-1.0 (repo LICENSE); every asset is
+# regenerated (tools/gen_assets.py), zero jar-derived bytes.
 name = "createdeco"
-version = "0.1.0"
+version = "0.1.7"
 edition = "2024"
 license = "CC0-1.0"
-description = "Create Deco for Horizon: decorative blocks (slice 1: supports)"
+description = "Create Deco for Horizon: decorative blocks (supports, red bricks)"
 publish = false
 
 [dependencies]
