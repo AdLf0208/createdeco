@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "createdeco:brass_coinstack"
+  ],
+  "result": {
+    "id": "createdeco:brass_coin",
+    "count": 4
+  }
+}

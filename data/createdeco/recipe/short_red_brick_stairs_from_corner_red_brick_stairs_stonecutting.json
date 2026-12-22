@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "createdeco:corner_red_brick_stairs",
+  "result": {
+    "id": "createdeco:short_red_brick_stairs",
+    "count": 1
+  }
+}

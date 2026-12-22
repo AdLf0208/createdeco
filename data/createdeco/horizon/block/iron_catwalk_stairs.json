@@ -1,0 +1,19 @@
+{
+  "template": "minecraft:brick_stairs",
+  "properties": {
+    "hardness": 5.0,
+    "explosion_resistance": 6.0,
+    "requires_tool": false,
+    "random_ticks": false,
+    "sounds": "minecraft:iron_block"
+  },
+  "item": true,
+  "state_properties": {
+    "railing_left": {
+      "type": "boolean"
+    },
+    "railing_right": {
+      "type": "boolean"
+    }
+  }
+}

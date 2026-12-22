@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "createdeco:copper_coinstack"
+  ],
+  "result": {
+    "id": "createdeco:copper_coin",
+    "count": 4
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "createdeco:copper_bars",
+    "c": "createdeco:copper_catwalk"
+  },
+  "pattern": [
+    " c",
+    "cb"
+  ],
+  "result": {
+    "id": "createdeco:copper_catwalk_stairs",
+    "count": 2
+  }
+}

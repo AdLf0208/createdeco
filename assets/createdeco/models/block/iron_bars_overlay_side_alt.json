@@ -1,0 +1,39 @@
+{
+  "textures": {
+    "0": "createdeco:block/iron_bars_overlay"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        8,
+        8
+      ],
+      "to": [
+        9,
+        10,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#0"
+        },
+        "up": {
+          "texture": "#0"
+        },
+        "north": {
+          "texture": "#0"
+        },
+        "south": {
+          "texture": "#0"
+        },
+        "west": {
+          "texture": "#0"
+        },
+        "east": {
+          "texture": "#0"
+        }
+      }
+    }
+  ]
+}

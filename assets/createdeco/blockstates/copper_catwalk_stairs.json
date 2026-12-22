@@ -1,0 +1,117 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_left"
+      },
+      "when": {
+        "facing": "north",
+        "railing_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_right"
+      },
+      "when": {
+        "facing": "north",
+        "railing_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "railing_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "railing_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "railing_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "railing_right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "railing_left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "createdeco:block/copper_catwalk_stairs_rail_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "railing_right": "true"
+      }
+    }
+  ]
+}

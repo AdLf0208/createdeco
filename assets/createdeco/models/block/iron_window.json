@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "createdeco:block/iron_window",
+    "side": "createdeco:block/iron_window"
+  }
+}

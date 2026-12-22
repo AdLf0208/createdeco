@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#c:storage_blocks/copper",
+  "result": {
+    "id": "createdeco:copper_hull",
+    "count": 1
+  }
+}

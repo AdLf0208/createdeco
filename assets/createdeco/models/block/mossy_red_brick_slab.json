@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "createdeco:block/mossy_red_bricks",
+    "side": "createdeco:block/mossy_red_bricks",
+    "top": "createdeco:block/mossy_red_bricks"
+  }
+}

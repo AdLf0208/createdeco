@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "createdeco:iron_coinstack"
+  ],
+  "result": {
+    "id": "createdeco:iron_coin",
+    "count": 4
+  }
+}

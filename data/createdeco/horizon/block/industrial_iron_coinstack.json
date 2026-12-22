@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:snow",
+  "properties": {
+    "requires_tool": false,
+    "random_ticks": false
+  },
+  "item": true
+}

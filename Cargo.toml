@@ -1,12 +1,39 @@
 [package]
-# Create Deco 0.1.0 — clean-room rewrite. Slice 1: the vanilla-material
-# support family. Upstream licence text of record is CC0-1.0 (repo LICENSE);
-# every asset is regenerated (tools/gen_assets.py), zero jar-derived bytes.
+# Create Deco 0.1.17 - clean-room rewrite. Slice 26: the iron and copper hulls,
+# one stonecut from a vanilla storage block through the port's own
+# c:storage_blocks tags, on the dispenser template with all six facing
+# variants; the shaped hull twins stay blocked on c:plates/*. Slice 21: the vanilla-input metal
+# leftovers (iron/copper catwalks, stairs, railings, mesh fences, bars
+# overlays, the copper bars, the iron ladder, both support wedges - all
+# stonecut from vanilla ingots) and the mossy red bricks (bricks + vine or
+# moss block); slice 18: the pane connection
+# states (all 16 east/north/south/west combinations of iron/copper window
+# panes read back exact in game against the vanilla glass_pane differential,
+# plus a stone neighbour attaching east); slice 17: the iron and copper
+# window panes (six windows in two rows -> sixteen panes) on the vanilla
+# glass_pane template with the 16-state multipart blockstate and the jar's
+# silk-touch-only loot; slice 16: the iron and copper
+# windows (three ingots around one colorless glass) with the port's own c: tag
+# declarations and the jar's silk-touch-only loot;
+# slice 12: the remaining four coin
+# piles (iron/zinc/brass/industrial_iron) round trip and loot by layer;
+# slice 11: the coin round trip
+# (copper/gold/netherite coins press into their layered coinstack and unpack
+# back); slice 10: nine netherite nuggets
+# pack back into one netherite ingot; slice 9: the full-brick shaped
+# crafting recipes (each red-brick block into its slab/stairs/wall);
+# slice 8: the locked copper door
+# (copper door + redstone torch, lower-half-only loot); slice 7: the netherite
+# nugget; slice 6: the cracked-brick shaped crafting recipes; slice 5: the
+# cracked-brick shapes; slice 4: cracked red bricks; slice 3: derived shapes;
+# slice 2: red-brick base variants; slice 1: the vanilla-material supports.
+# Upstream licence text of record is CC0-1.0 (repo LICENSE); every asset is
+# regenerated (tools/gen_assets.py), zero jar-derived bytes.
 name = "createdeco"
-version = "0.1.0"
+version = "0.1.17"
 edition = "2024"
 license = "CC0-1.0"
-description = "Create Deco for Horizon: decorative blocks (slice 1: supports)"
+description = "Create Deco for Horizon: decorative blocks (supports, red bricks)"
 publish = false
 
 [dependencies]

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "createdeco:mossy_red_bricks",
+  "result": {
+    "id": "createdeco:mossy_red_brick_wall",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "template": "minecraft:ladder",
+  "properties": {
+    "hardness": 5.0,
+    "explosion_resistance": 6.0,
+    "requires_tool": false,
+    "random_ticks": false,
+    "sounds": "minecraft:iron_block"
+  },
+  "item": true,
+  "state_properties": {
+    "orientation": {
+      "type": "enum",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  "default_state": {
+    "orientation": "1"
+  }
+}

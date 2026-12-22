@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "X": "createdeco:corner_red_bricks"
+  },
+  "pattern": [
+    "X  ",
+    "XX ",
+    "XXX"
+  ],
+  "result": {
+    "id": "createdeco:corner_red_brick_stairs",
+    "count": 4
+  },
+  "group": "createdeco"
+}

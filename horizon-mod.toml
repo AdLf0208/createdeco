@@ -1,13 +1,56 @@
 id = "createdeco"
 name = "Create Deco"
-version = "0.1.0"
+version = "0.1.17"
 description = """Create Deco for Horizon — a clean-room rewrite of the decorative-block
-mechanics. First slice: the vanilla-material support family (iron_support and
+mechanics. Slice 1: the vanilla-material support family (iron_support and
 copper_support, each crafted from four vanilla ingots in the jar's plus
-pattern). Create-parent recipes (zinc/brass/andesite supports, sheet metals,
-lamps on cores) are blocked on the create_reborn surface they bind to. All
-textures, models and lang are regenerated procedurally by tools/gen_assets.py;
-zero bytes come from the upstream jar."""
+pattern). Slice 2: the red-brick base variants (corner/long/short/tiled red
+bricks), each cut from one vanilla bricks block at a stonecutter. Slice 3: the
+derived shapes (slab, stairs, wall) of every base variant, cut at a stonecutter
+from the vanilla bricks block, from every carried full brick block and from
+their sibling shapes, with vanilla brick slab/stairs/wall templates. Slice 4:
+cracked red bricks, smelted or blasted from the vanilla bricks block. Slice 5:
+the cracked-brick shapes (slab, stairs, wall), cut from cracked red bricks at
+a stonecutter. Slice 6: the cracked-brick shaped crafting recipes (slab from
+three bricks, stairs and wall from six) at a crafting table. Slice 7: the
+netherite nugget item and the jar's shapeless recipe that breaks one netherite
+ingot into nine nuggets. Slice 8: the locked copper door, one copper door plus
+one redstone torch, on the vanilla copper door template with a
+lower-half-only loot table. Slice 9: the jar's 12 shaped crafting recipes that
+turn each full red-brick block (corner/long/short/tiled) into its
+slab/stairs/wall, mirroring the vanilla brick patterns. Slice 10: the jar's
+shaped netherite_ingot recipe, nine netherite nuggets in the full 3x3 grid
+packed back into one netherite ingot. Slice 11: the coin round trip for
+copper, gold and netherite - four coins press into one coinstack and one
+coinstack unpacks into four coins, the coinstack a layered block on the
+vanilla snow template whose loot drops four coins per layer. Slice 12: the
+remaining four coin piles (iron, zinc, brass, industrial_iron), the same
+snow-template carry, layered loot and round trip; their jar pressing sources
+stay blocked on the create_reborn mechanical press. Slice 16: the iron and
+copper windows, three metal ingots around one colorless glass in the jar's
+" # " / "#X#" pattern, with the port's own c: item tag declarations (the jar
+recipes name c: tags and this pin has no engine-level common tags) and the
+jar's silk-touch-only loot. Slice 17: the iron and copper window panes, six
+windows in two rows -> sixteen panes, the pane a thin block on the vanilla
+glass_pane template with its 16-state multipart blockstate and the jar's
+silk-touch-only loot. Slice 18: the pane connection states - all 16
+east/north/south/west combinations of iron_window_pane, copper_window_pane and
+the vanilla glass_pane differential read back exact in game, and a stone beside
+a pane attaches exactly east; the pure connection rule lives in runtime.rs.
+Slice 21: the vanilla-input metal leftovers - iron/copper catwalks, stairs and
+railings, mesh fences, bars overlays, the copper bars, the iron ladder and both
+support wedges stonecut from vanilla ingots, plus mossy red bricks from bricks
+with vine or a moss block. Slice 22: the mossy red-brick family - the mossy
+slab/stairs/wall cut from the carried mossy block and crafted from it shaped,
+plus the two catwalk-stairs corner recipes (two catwalks and one bars item ->
+two stairs).
+Slice 26: the iron and copper hulls, one stonecut from a vanilla storage block
+through the port's own c:storage_blocks tags, on the dispenser template with
+all six facing variants; the shaped hull twins stay blocked on c:plates/*.
+Create-parent recipes (zinc/brass/andesite supports, sheet metals, lamps on
+cores) are blocked on the create_reborn surface they bind to. All textures,
+models and lang are regenerated procedurally by tools/gen_assets.py; zero
+bytes come from the upstream jar."""
 authors = ["AdLf0208"]
 api = "0.2"
 side = "both"

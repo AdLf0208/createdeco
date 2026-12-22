@@ -1,0 +1,47 @@
+{
+  "textures": {
+    "top": "createdeco:block/zinc_coinstack_top",
+    "side": "createdeco:block/zinc_coinstack_side",
+    "bottom": "createdeco:block/zinc_coinstack_bottom",
+    "particle": "createdeco:block/zinc_coinstack_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}
